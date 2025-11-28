@@ -1,38 +1,55 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import React, { useState } from "react";
+import "./App.css";
 
-function Home() {
-  return <h2>Home Page</h2>;
-}
+const App = () => {
+  const [input, setInput] = useState("");
+  const [result, setResult] = useState("");
 
-function Courses() {
-  return <h2>Courses Page</h2>;
-}
+  const handleClick = (value) => {
+    setInput((prev) => prev + value);
+  };
 
-function Contact() {
-  return <h2>Contact Page</h2>;
-}
+  const clearInput = () => {
+    setInput("");
+    setResult("");
+  };
 
-function App() {
+  const calculateResult = () => {
+    try {
+      // eslint-disable-next-line no-eval
+      const res = eval(input);
+      setResult(res);
+    } catch (err) {
+      setResult("Error");
+    }
+  };
+
   return (
-    <Router>
-      <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-        <nav style={{ padding: '10px', borderBottom: '1px solid #ccc' }}>
-          <Link to="/" style={{ marginRight: '10px' }}>Home</Link>
-          <Link to="/courses" style={{ marginRight: '10px' }}>Courses</Link>
-          <Link to="/contact">Contact</Link>
-        </nav>
-
-        <div style={{ flex: 1, padding: '20px' }}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/courses" element={<Courses />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </div>
+    <div className="calculator">
+      <h1>React Calculator</h1>
+      <div className="display">
+        <div className="input">{input}</div>
+        <div className="result">{result}</div>
       </div>
-    </Router>
+
+      <div className="buttons">
+        <button onClick={clearInput} className="clear">C</button>
+        <button onClick={() => handleClick("/")}>÷</button>
+        <button onClick={() => handleClick("*")}>×</button>
+        <button onClick={() => handleClick("-")}>−</button>
+        <button onClick={() => handleClick("+")}>+</button>
+
+        {[...Array(10).keys()].map((num) => (
+          <button key={num} onClick={() => handleClick(num.toString())}>
+            {num}
+          </button>
+        ))}
+
+        <button onClick={() => handleClick(".")}>.</button>
+        <button onClick={calculateResult} className="equals">=</button>
+      </div>
+    </div>
   );
-}
+};
 
 export default App;
